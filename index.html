@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRAM Public School - Kasiyotol</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Beautiful animated background for the whole page */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+      background-attachment: fixed;
+      animation: bgMove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    /* Soft glassmorphism effect for main content */
+    main, section:not(.student-portal) {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin-bottom: 32px;
+    }
+    /* Animate section fade-in */
+    .section-slide {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s forwards;
+    }
+    .section-slide.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Student Portal Button Animation */
+    #show-student-portal {
+      animation: portalBtnPop 1s;
+    }
+    @keyframes portalBtnPop {
+      0% { transform: scale(0.8); opacity: 0; }
+      80% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IRAM Public School</h1>
+    <p>Kasiyotol, Jharkhand</p>
+    <nav>
+      <li><a href="#admin">Admin Panel</a></li>
+      <li><a href="#dashboard">Student Dashboard</a></li>
+      <li><a href="#prospectus">Prospectus</a></li>
+      <li><a href="#about">About Us</a></li>
+      <ul>
+        <li><a href="#welcome">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome section-slide">
+      <h2>Welcome to IRAM Public School</h2>
+      <p>Empowering students with knowledge, values, and skills for a brighter future.</p>
+      <button onclick="showMessage()">Click to Learn More</button>
+    </section>
+
+    <section id="gallery" class="gallery section-slide">
+      <h2>School Gallery</h2>
+      <div class="images">
+        <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=400&q=80" alt="Modern Classroom" />
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="School Playground" />
+        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=400&q=80" alt="School Library" />
+      </div>
+    </section>
+
+    <section id="admissions" class="admissions section-slide">
+      <h2>Admission Form</h2>
+      <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Student Name" required />
+        <input type="email" placeholder="Parent Email" required />
+        <input type="tel" placeholder="Contact Number" required />
+        <select required>
+          <option value="">Select Grade</option>
+          <option value="Nursery">Nursery</option>
+          <option value="1">Grade 1</option>
+          <option value="2">Grade 2</option>
+          <option value="3">Grade 3</option>
+        </select>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <section id="testimonials" class="testimonials section-slide">
+      <h2>Student Testimonials</h2>
+      <blockquote>"IRAM Public School helped me discover my passion for science!" – Ayesha, Grade 8</blockquote>
+      <blockquote>"The teachers are so supportive and kind." – Rohan, Grade 5</blockquote>
+    </section>
+  </main>
+
+  <section id="prospectus" class="prospectus section-slide">
+    <h2>Download Our Prospectus</h2>
+    <p>Learn more about our curriculum, facilities, and admission process.</p>
+    <a href="prospectus.pdf" download class="download-btn">📥 Download PDF</a>
+  </section>
+
+  <section id="about" class="about section-slide">
+    <h2>About Us</h2>
+    <p>IRAM Public School, established in 2000, is committed to providing quality education in a nurturing environment. Our mission is to foster holistic development in students through innovative teaching methods and extracurricular activities.</p>
+  </section>
+  <section id="programs" class="programs section-slide">
+    <h2>Academic Programs</h2>
+    <ul>
+      <li><strong>Nursery to Grade 5:</strong> Foundational learning with play-based methods</li>
+      <li><strong>Grade 6–8:</strong> Core subjects with project-based learning</li>
+      <li><strong>Grade 9–10:</strong> Exam preparation and career guidance</li>
+    </ul>
+  </section>
+
+  <section id="teachers" class="teachers section-slide">
+    <h2>Meet Our Teachers</h2>
+    <div class="teacher-cards">
+      <div class="card">
+        <img src="https://via.placeholder.com/150?text=Ms.+Khan" alt="Ms. Khan" />
+        <h3>Ms. Khan</h3>
+        <p>Science Teacher, 10+ years experience</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/150?text=Mr.+Verma" alt="Mr. Verma" />
+        <h3>Mr. Verma</h3>
+        <p>Mathematics Teacher, IIT alumnus</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="events section-slide">
+    <h2>Upcoming Events</h2>
+    <ul>
+      <li><strong>15 Aug:</strong> Independence Day Celebration</li>
+      <li><strong>5 Sep:</strong> Teacher's Day Function</li>
+      <li><strong>20 Oct:</strong> Annual Sports Meet</li>
+    </ul>
+  </section>
+
+  <section id="facts" class="facts section-slide">
+    <h2>Quick Facts</h2>
+    <div class="fact-grid">
+      <div><span id="students">0</span><p>Students Enrolled</p></div>
+      <div><span id="teachers">0</span><p>Qualified Teachers</p></div>
+      <div><span id="years">0</span><p>Years of Excellence</p></div>
+    </div>
+  </section>
+
+  <section id="map" class="map section-slide">
+    <h2>Find Us</h2>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.000000000000!2d85.000000000000!3d25.000000000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x0000000000000000!2sKasiyotol%2C+Jharkhand!5e0!3m2!1sen!2sin!4v0000000000000"
+      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+  </section>
+
+  <footer id="contact" class="section-slide">
+    <h3>Contact Us</h3>
+    <p>Email: aliwaris5968@gmail.com | Phone: +91-9122433523</p>
+    <p>&copy; 2025 IRAM Public School, Kasiyotol. All rights reserved.</p>
+  </footer>
+
+  <!-- Student Login Portal Button -->
+  <button id="show-student-portal"
+    style="
+      background: #fff;
+      color: #2e5984;
+      border: 2px solid #5b9bd5;
+      border-radius: 25px;
+      padding: 14px 38px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      box-shadow: 0 4px 16px #5b9bd555, 0 2px 8px #fff;
+      margin: 40px auto 30px auto;
+      display: block;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border 0.2s;
+      z-index: 10;
+      position: relative;
+    "
+  >
+    Student Login Portal
+  </button>
+
+  <!-- Student Login Portal Section -->
+  <section id="student-portal" class="student-portal section-slide"
+    style="
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      border: 3px solid #5b9bd5;
+      margin: 40px auto 40px auto;
+      max-width: 420px;
+      position: relative;
+      z-index: 9;
+      border-radius: 22px;
+      display: none;
+      animation: portalPop 1s;
+    "
+  >
+    <h2 style="color:#5b9bd5; text-shadow: 1px 2px 16px #000, 0 0 8px #5b9bd5; margin-bottom: 18px; letter-spacing:1px;">
+      Login Portal
+    </h2>
+    <form id="login-form" onsubmit="loginUser(event)"
+      style="
+        background:rgba(34,36,38,0.98);
+        border-radius:18px;
+        box-shadow:0 4px 24px rgba(91,155,213,0.18);
+        padding:2rem 1.5rem;
+        max-width:350px;
+        margin:auto;
+        animation: portalPop 0.8s;
+      "
+    >
+      <label for="user-id" style="color:#5b9bd5; font-weight:bold; display:block; margin-bottom:6px;">User ID</label>
+      <input type="text" id="user-id" placeholder="User ID" required
+        style="margin-bottom:14px; border:2px solid #5b9bd5; border-radius:8px; padding:12px; font-size:1rem; transition: border 0.3s; background:#232526; color:#fff; width:100%;" />
+      <label for="user-password" style="color:#5b9bd5; font-weight:bold; display:block; margin-bottom:6px;">Password</label>
+      <input type="password" id="user-password" placeholder="Password" required
+        style="margin-bottom:14px; border:2px solid #5b9bd5; border-radius:8px; padding:12px; font-size:1rem; transition: border 0.3s; background:#232526; color:#fff; width:100%;" />
+      <label for="user-role" style="color:#5b9bd5; font-weight:bold; display:block; margin-bottom:6px;">Role</label>
+      <select id="user-role" required
+        style="margin-bottom:18px; border:2px solid #5b9bd5; border-radius:8px; padding:12px; font-size:1rem; background:#232526; color:#fff; width:100%;">
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit"
+        style="background:linear-gradient(90deg,#5b9bd5,#232526); color:#fff; border:none; border-radius:25px; padding:12px 32px; font-size:1.1rem; font-weight:bold; box-shadow:0 2px 8px #5b9bd555; transition: background 0.3s, color 0.3s; width:100%;">
+        Login
+      </button>
+      <p class="note" style="color:#5b9bd5; margin-top:12px; font-size:0.95rem; text-align:center;">
+        Demo login: <b>student123/password</b> or <b>admin123/password</b>
+      </p>
+    </form>
+  </section>
+
+  <script>
+    // Animate all .section-slide elements on load
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('.section-slide').forEach(function (el, i) {
+        setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+      });
+    });
+
+    // Show Student Portal on button click WITHOUT hiding the rest of the page
+    document.getElementById('show-student-portal').onclick = function() {
+      var portal = document.getElementById('student-portal');
+      portal.style.display = 'block';
+      portal.classList.add('visible');
+      portal.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function showMessage() {
+      alert("Welcome to IRAM Public School! We are dedicated to providing quality education.");
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert("Admission form submitted successfully!");
+    }
+
+    function loginUser(event) {
+      event.preventDefault();
+      const id = document.getElementById("user-id").value;
+      const password = document.getElementById("user-password").value;
+      const role = document.getElementById("user-role").value;
+
+      const users = {
+        student123: { password: "password", role: "student" },
+        admin123: { password: "password", role: "admin" }
+      };
+
+      if (users[id] && users[id].password === password && users[id].role === role) {
+        alert("Login successful! Welcome to the " + role.charAt(0).toUpperCase() + role.slice(1) + " Dashboard.");
+      } else {
+        alert("Invalid credentials or role.");
+      }
+    }
+
+    // Animated counters
+    function animateCounter(id, target) {
+      let count = 0;
+      const speed = 50;
+      const element = document.getElementById(id);
+      if (!element) return;
+      const interval = setInterval(() => {
+        count++;
+        element.textContent = count;
+        if (count >= target) clearInterval(interval);
+      }, speed);
+    }
+    animateCounter("students", 500);
+    animateCounter("teachers", 25);
+    animateCounter("years", 20);
+  </script>
+</body>
+</html>
